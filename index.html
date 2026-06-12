@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário</title>
+</head>
+<body>
+
+    <h1>Cadastro</h1>
+
+    <form id="meuFormulario">
+
+        <label>Nome Completo:</label>
+        <input type="text" id="nome" required>
+        <br><br>
+
+        <label>E-mail:</label>
+        <input type="email" id="email" required>
+        <br><br>
+
+        <label>Idade:</label>
+        <input type="number" id="idade" required>
+        <br><br>
+
+        <label>Data de Nascimento:</label>
+        <input type="date" id="nascimento" required>
+        <br><br>
+
+        <label>Curso:</label>
+        <select id="curso">
+            <option value="ADS">ADS</option>
+            <option value="SI">Sistemas de Informação</option>
+            <option value="CC">Ciência da Computação</option>
+        </select>
+        <br><br>
+
+        <label>
+            <input type="checkbox" id="termos">
+            Aceito os Termos
+        </label>
+
+        <br><br>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <script>
+        document.getElementById("meuFormulario").addEventListener("submit", function(event){
+
+            event.preventDefault();
+
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let idade = document.getElementById("idade").value;
+            let nascimento = document.getElementById("nascimento").value;
+            let curso = document.getElementById("curso").value;
+            let termos = document.getElementById("termos").checked ? "Sim" : "Não";
+
+            alert(
+                "Nome: " + nome +
+                "\nE-mail: " + email +
+                "\nIdade: " + idade +
+                "\nData de Nascimento: " + nascimento +
+                "\nCurso: " + curso +
+                "\nAceita os Termos: " + termos
+            );
+
+        });
+    </script>
+
+</body>
+</html>
